@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f0f0f" />
+  <rect x="72" y="232" width="368" height="48" rx="20" fill="#c8f135" opacity="0.18" />
+  <rect x="90" y="208" width="36" height="96" rx="18" fill="#c8f135" />
+  <rect x="386" y="208" width="36" height="96" rx="18" fill="#c8f135" />
+  <text x="256" y="172" text-anchor="middle" fill="#f0f0f0" font-family="Arial, sans-serif" font-size="124" font-weight="700">LIFT</text>
+</svg>

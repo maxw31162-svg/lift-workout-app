@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#0f0f0f;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LIFT">
+<meta name="apple-touch-fullscreen" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="color-scheme" content="dark">
+<title>LIFT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/generated/manifest-icon-192.maskable.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/generated/apple-icon-180.png">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1320-2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1206-2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1260-2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1290-2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1179-2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1170-2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1284-2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1125-2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-1242-2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/generated/apple-splash-828-1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<style>
+html,body{margin:0;padding:0;background:#0f0f0f;color:#f0f0f0;min-height:100%;min-height:100dvh}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--s:#1a1a1a;--s2:#212121;--b:#2e2e2e;--a:#c8f135;--w:#ff5f3d;--t:#f0f0f0;--m:#888;--m2:#555;--good:#4ade80;--mid:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);overscroll-behavior:none}
+body{background:var(--bg);color:var(--t);font-family:'Inter',sans-serif;font-size:15px;min-height:100dvh}
+button,input{touch-action:manipulation}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:456px;margin:0 auto;background:rgba(26,26,26,.96);border:1px solid var(--b);border-radius:18px;display:flex;box-shadow:0 14px 34px rgba(0,0,0,.35);backdrop-filter:blur(14px);overflow:hidden;z-index:50}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 8px 10px;background:none;border:none;color:var(--m);cursor:pointer;font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.nb.on{color:var(--a)}
+.scr{display:none;max-width:480px;margin:0 auto;padding:0 0 calc(env(safe-area-inset-bottom) + 128px)}
+.scr.on{display:block}
+.ph{padding:calc(env(safe-area-inset-top) + 22px) 16px 16px}
+.ph h1{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.03em;line-height:1}
+.ph h1 em{color:var(--a);font-style:normal}
+.ph-sub{color:var(--m);font-size:11px;letter-spacing:.08em;margin-top:4px;font-weight:500}
+.ex-block{margin:0 16px 12px;background:var(--s);border:1px solid var(--b);border-radius:14px;overflow:hidden}
+.ex-top{display:flex;align-items:center;padding:14px 14px 8px;gap:8px}
+.ex-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.03em;flex:1;color:var(--t);min-width:0;overflow-wrap:anywhere}
+.ex-prev{font-size:12px;color:var(--m);padding:0 14px 10px}
+.ex-prev strong{color:var(--t);font-weight:600}
+.stall{display:inline-block;background:#ff5f3d18;border:1px solid #ff5f3d55;border-radius:6px;padding:2px 7px;font-size:11px;color:var(--w);font-weight:600;margin-left:6px}
+.set-list{padding:0 14px 4px}
+.set-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b)}
+.set-item:last-child{border-bottom:none}
+.set-n{width:22px;font-size:11px;color:var(--m);text-align:center;flex-shrink:0;font-weight:500}
+.set-info{flex:1;font-size:14px;font-weight:600;color:var(--t)}
+.set-info span{color:var(--m);font-weight:400;font-size:12px}
+.form-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;flex-shrink:0}
+.form-badge.good{background:#4ade8022;color:var(--good);border:1px solid #4ade8044}
+.form-badge.mid{background:#fbbf2422;color:var(--mid);border:1px solid #fbbf2444}
+.form-badge.bad{background:#f8717122;color:var(--bad);border:1px solid #f8717144}
+.del-set{background:none;border:none;color:var(--m2);cursor:pointer;padding:5px 7px;font-size:14px;border-radius:6px;line-height:1}
+.del-set:active{color:var(--w)}
+.add-row{padding:8px 14px 14px}
+.add-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.inp-wrap{display:flex;flex-direction:column;gap:4px}
+.inp-wrap label{font-size:11px;color:var(--m);font-weight:500}
+.inp-wrap input{background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:10px;color:var(--t);font-family:'Inter',sans-serif;font-size:18px;font-weight:600;text-align:center;outline:none;width:100%;-webkit-appearance:none;transition:border-color .15s}
+.inp-wrap input:focus{border-color:var(--a)}
+.inp-wrap input::placeholder{color:var(--m2)}
+.form-btns{display:flex;gap:6px;margin-bottom:10px}
+.form-btns label{font-size:11px;color:var(--m);font-weight:500;display:block;margin-bottom:6px}
+.fb{flex:1;padding:9px 4px;border-radius:8px;border:1px solid var(--b);background:var(--s2);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.fb.good{color:var(--good)}.fb.mid{color:var(--mid)}.fb.bad{color:var(--bad)}
+.fb.sel-good{background:#4ade8022;border-color:var(--good)}
+.fb.sel-mid{background:#fbbf2422;border-color:var(--mid)}
+.fb.sel-bad{background:#f8717122;border-color:var(--bad)}
+.log-btn{width:100%;padding:13px;border:none;border-radius:8px;background:var(--a);color:#0f0f0f;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;cursor:pointer}
+.log-btn:active{opacity:.7}
+.del-ex{background:none;border:none;color:var(--m2);cursor:pointer;padding:5px 7px;font-size:16px;border-radius:6px;line-height:1}
+.del-ex:active{color:var(--w)}
+.add-ex-section{padding:4px 16px 8px}
+.add-ex-row{display:flex;gap:8px}
+.add-ex-row input{flex:1;background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:13px 14px;color:var(--t);font-family:'Inter',sans-serif;font-size:15px;font-weight:500;outline:none;-webkit-appearance:none;transition:border-color .15s}
+.add-ex-row input::placeholder{color:var(--m2)}
+.add-ex-row input:focus{border-color:var(--a)}
+.add-ex-btn{background:var(--a);color:#0f0f0f;border:none;border-radius:10px;padding:0 18px;font-family:'Bebas Neue',sans-serif;font-size:22px;cursor:pointer;flex-shrink:0}
+.add-ex-btn:active{opacity:.7}
+hr.div{border:none;border-top:1px solid var(--b);margin:4px 16px 14px}
+.h-day{padding:0 16px 22px}
+.h-day{margin:0 16px 12px;background:var(--s);border:1px solid var(--b);border-radius:14px;overflow:hidden;padding:0}
+.h-toggle{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.h-toggle::-webkit-details-marker{display:none}
+.h-date{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);font-weight:600;display:flex;flex-direction:column;gap:5px;flex:1}
+.h-meta{font-size:12px;letter-spacing:0;color:var(--m);text-transform:none}
+.h-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.h-chevron{font-size:18px;color:var(--m);transition:transform .18s ease,color .18s ease}
+.h-day[open] .h-chevron{transform:rotate(90deg);color:var(--a)}
+.h-body{padding:0 16px 16px;border-top:1px solid var(--b)}
+.h-session{padding-top:14px}
+.h-session + .h-session{border-top:1px solid var(--b);margin-top:14px}
+.h-session-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:8px;font-weight:600}
+.h-del{background:none;border:none;color:var(--m2);cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;padding:4px 8px;border-radius:6px;font-weight:500}
+.h-del:active{color:var(--w)}
+.h-ex{margin-bottom:12px}
+.h-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.03em;margin-bottom:6px;color:var(--t);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.h-name-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.h-set-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:4px 0}
+.h-set-n{width:22px;font-size:11px;color:var(--m);text-align:center}
+.h-set-info{flex:1;color:var(--t)}
+.h-set-info span{color:var(--m);font-weight:400}
+.ic{margin:0 16px 10px;border-radius:12px;padding:14px 16px;border:1px solid}
+.ic.w{border-color:#ff5f3d44;background:#ff5f3d06}
+.ic.g{border-color:#c8f13544;background:#c8f13506}
+.ic.n{border-color:var(--b);background:var(--s)}
+.ic-ico{font-size:18px;margin-bottom:5px}
+.ic-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.03em;margin-bottom:4px}
+.ic-title.w{color:var(--w)}.ic-title.g{color:var(--a)}
+.ic-body{font-size:13px;color:var(--m);line-height:1.6}
+.ic-body strong{color:var(--t);font-weight:600}
+.ic-form-note{margin-top:8px;font-size:12px;padding:6px 10px;border-radius:6px;background:var(--s2);color:var(--m)}
+.ic-form-note span{font-weight:600}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--a);color:#0f0f0f;padding:9px 20px;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;z-index:200}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:50px 20px;color:var(--m)}
+.empty-big{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--b);margin-bottom:8px}
+.empty p{font-size:14px;line-height:1.6}
+.backup-card{margin:0 16px 16px;padding:14px 14px 16px;background:var(--s);border:1px solid var(--b);border-radius:14px}
+.backup-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.03em;margin-bottom:4px}
+.backup-copy{font-size:13px;color:var(--m);line-height:1.5;margin-bottom:12px}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.backup-btn{width:100%;padding:12px 10px;border:1px solid var(--b);border-radius:10px;background:var(--s2);color:var(--t);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.backup-btn.primary{background:var(--a);border-color:var(--a);color:#0f0f0f}
+.backup-btn.warn{border-color:#ff5f3d55;color:var(--w)}
+.backup-meta{margin-top:10px;font-size:12px;color:var(--m)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.confirm-shade[hidden]{display:none}
+.confirm-shade{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.58);display:flex;align-items:flex-end;justify-content:center;padding:18px 14px calc(env(safe-area-inset-bottom) + 18px)}
+.confirm-card{width:100%;max-width:452px;background:var(--s);border:1px solid var(--b);border-radius:18px;padding:16px;box-shadow:0 18px 48px rgba(0,0,0,.5)}
+.confirm-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.03em;margin-bottom:4px}
+.confirm-copy{font-size:13px;color:var(--m);line-height:1.5}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.confirm-btn{padding:13px 10px;border:1px solid var(--b);border-radius:10px;background:var(--s2);color:var(--t);font-family:'Inter',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.confirm-btn.danger{background:var(--w);border-color:var(--w);color:#0f0f0f}
+</style>
+</head>
+<body style="background:#0f0f0f;">
+
+<div id="scr-log" class="scr on">
+  <div class="ph">
+    <h1>TODAY'S <em>LIFT</em></h1>
+    <div class="ph-sub" id="today-date"></div>
+  </div>
+  <div id="ex-container"></div>
+  <hr class="div">
+  <div class="add-ex-section">
+    <div class="add-ex-row">
+      <input id="ex-input" type="text" placeholder="Exercise name..." autocomplete="off" autocorrect="off" autocapitalize="words">
+      <button class="add-ex-btn" onclick="addEx()">ADD</button>
+    </div>
+  </div>
+</div>
+
+<div id="scr-history" class="scr">
+  <div class="ph"><h1>HISTORY</h1><div class="ph-sub">All sessions</div></div>
+  <div class="backup-card">
+    <div class="backup-title">BACKUP</div>
+    <div class="backup-copy">Every set autosaves locally. Tap once when you want an off-device backup or need to restore one.</div>
+    <div class="backup-actions">
+      <button class="backup-btn primary" id="export-btn">Export</button>
+      <button class="backup-btn" id="restore-btn">Restore</button>
+    </div>
+    <button class="backup-btn warn" id="clear-history-btn" style="margin-top:8px">Clear history</button>
+    <div class="backup-meta" id="backup-status">Local autosave active.</div>
+    <input class="sr-only" id="import-file" type="file" accept="application/json">
+  </div>
+  <div id="history-container"></div>
+</div>
+
+<div id="scr-insights" class="scr">
+  <div class="ph"><h1>INSIGHTS</h1><div class="ph-sub">Only lagging progress</div></div>
+  <div id="insights-container"></div>
+</div>
+
+<nav>
+  <button class="nb on" id="nav-log" onclick="goTo('log')">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7-7 7 7"/></svg>Log
+  </button>
+  <button class="nb" id="nav-history" onclick="goTo('history')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>History
+  </button>
+  <button class="nb" id="nav-insights" onclick="goTo('insights')">
+    <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg>Insights
+  </button>
+</nav>
+
+<div class="confirm-shade" id="confirm-modal" hidden>
+  <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="confirm-title" id="confirm-title">CONFIRM</div>
+    <div class="confirm-copy" id="confirm-copy"></div>
+    <div class="confirm-actions">
+      <button class="confirm-btn" id="confirm-cancel" type="button">Cancel</button>
+      <button class="confirm-btn danger" id="confirm-action" type="button">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEYS = {
+  workouts: 'lft6_workouts',
+  workoutsShadow: 'lft6_workouts_shadow',
+  session: 'lft6_session',
+  sessionShadow: 'lft6_session_shadow',
+  sessionDate: 'lft6_session_date',
+  sessionDateShadow: 'lft6_session_date_shadow',
+  backupMeta: 'lft6_backup_meta',
+  legacyWorkouts: 'lft5_w',
+};
+
+const FORM_LABELS = { good: 'GOOD', mid: 'MED', bad: 'BAD' };
+const FORM_SCORES = { bad: 0, mid: 1, good: 2 };
+const DB_NAME = 'lift-v1';
+const DB_STORE = 'app_state';
+
+let workouts = [];
+let sess = [];
+let sessionDate = null;
+let historyOpenDays = {};
+let confirmCallback = null;
+
+function storageAvailable(type) {
+  try {
+    const storage = window[type];
+    const testKey = '__lift_test__';
+    storage.setItem(testKey, testKey);
+    storage.removeItem(testKey);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const hasLocalStorage = storageAvailable('localStorage');
+
+function openDb() {
+  return new Promise(resolve => {
+    if (!('indexedDB' in window)) {
+      resolve(null);
+      return;
+    }
+
+    const request = indexedDB.open(DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore(DB_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => resolve(null);
+  });
+}
+
+const dbPromise = openDb();
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[char]));
+}
+
+function todayKey() {
+  return dayKeyFromDate(new Date().toISOString());
+}
+
+function cleanForm(form) {
+  return FORM_LABELS[form] ? form : 'good';
+}
+
+function cleanSet(set = {}) {
+  return {
+    reps: Math.max(0, parseInt(set.reps, 10) || 0),
+    weight: Math.max(0, parseFloat(set.weight) || 0),
+    form: cleanForm(set.form),
+  };
+}
+
+function cleanSession(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map(ex => ({
+      name: String(ex?.name || '').trim(),
+      sets: Array.isArray(ex?.sets) ? ex.sets.map(cleanSet).filter(set => set.reps > 0) : [],
+      pendingWeight: Math.max(0, parseFloat(ex?.pendingWeight ?? ex?.pw) || 0),
+      pendingReps: Math.max(1, parseInt(ex?.pendingReps ?? ex?.pr ?? 5, 10) || 5),
+      form: cleanForm(ex?.form),
+    }))
+    .filter(ex => ex.name);
+}
+
+function cleanWorkouts(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map(workout => ({
+      date: Number.isNaN(new Date(workout?.date).getTime()) ? new Date().toISOString() : workout.date,
+      exercises: cleanSession(workout?.exercises).filter(ex => ex.sets.length),
+    }))
+    .filter(hasLoggedSets);
+}
+
+function formatWeight(weight) {
+  const value = parseFloat(weight) || 0;
+  return value ? `${value}` : 'BW';
+}
+
+function weightText(weight) {
+  const value = formatWeight(weight);
+  return value === 'BW' ? 'BW' : `${value} lbs`;
+}
+
+function shortDateTime(value) {
+  return new Date(value).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
+async function idbGet(key) {
+  const db = await dbPromise;
+  if (!db) return null;
+
+  return new Promise(resolve => {
+    const tx = db.transaction(DB_STORE, 'readonly');
+    const store = tx.objectStore(DB_STORE);
+    const request = store.get(key);
+    request.onsuccess = () => resolve(request.result ?? null);
+    request.onerror = () => resolve(null);
+  });
+}
+
+async function idbSet(key, value) {
+  const db = await dbPromise;
+  if (!db) return;
+
+  await new Promise(resolve => {
+    const tx = db.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).put(value, key);
+    tx.oncomplete = () => resolve(null);
+    tx.onerror = () => resolve(null);
+  });
+}
+
+function readLocal(key, fallback) {
+  if (!hasLocalStorage) return fallback;
+  try {
+    return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+  } catch {
+    return fallback;
+  }
+}
+
+function readLocalWithShadow(primaryKey, shadowKey, fallback) {
+  const primary = readLocal(primaryKey, null);
+  if (primary !== null) return primary;
+  return readLocal(shadowKey, fallback);
+}
+
+function writeLocal(key, value) {
+  if (!hasLocalStorage) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
+async function loadState() {
+  const storedWorkouts =
+    (await idbGet(STORAGE_KEYS.workouts)) ??
+    readLocalWithShadow(
+      STORAGE_KEYS.workouts,
+      STORAGE_KEYS.workoutsShadow,
+      readLocal(STORAGE_KEYS.legacyWorkouts, [])
+    );
+  const storedSession =
+    (await idbGet(STORAGE_KEYS.session)) ??
+    readLocalWithShadow(STORAGE_KEYS.session, STORAGE_KEYS.sessionShadow, []);
+  const storedSessionDate =
+    (await idbGet(STORAGE_KEYS.sessionDate)) ??
+    readLocalWithShadow(STORAGE_KEYS.sessionDate, STORAGE_KEYS.sessionDateShadow, null);
+
+  workouts = cleanWorkouts(storedWorkouts);
+
+  const cleanStoredSession = cleanSession(storedSession);
+  const today = todayKey();
+  const todayWorkout = workouts.find(w => dayKeyFromDate(w.date) === today);
+  if (storedSessionDate === today || (!storedSessionDate && cleanStoredSession.length && !todayWorkout)) {
+    sess = cleanStoredSession;
+    sessionDate = today;
+  } else if (todayWorkout) {
+    sess = todayWorkout.exercises.map(ex => ({
+      name: ex.name,
+      sets: ex.sets.map(set => ({ ...set })),
+      pendingWeight: ex.sets.length ? ex.sets[ex.sets.length-1].weight || 0 : lastWeight(ex.name),
+      pendingReps: ex.sets.length ? ex.sets[ex.sets.length-1].reps || 5 : 5,
+      form: ex.sets.length ? cleanForm(ex.sets[ex.sets.length-1].form) : 'good'
+    }));
+    sessionDate = today;
+  } else {
+    sess = [];
+    sessionDate = null;
+  }
+
+  persistWorkouts();
+  persistSession();
+}
+
+function persistWorkouts() {
+  writeLocal(STORAGE_KEYS.workouts, workouts);
+  writeLocal(STORAGE_KEYS.workoutsShadow, workouts);
+  void idbSet(STORAGE_KEYS.workouts, workouts);
+}
+
+function persistSession() {
+  sessionDate = sess.length ? todayKey() : null;
+  writeLocal(STORAGE_KEYS.session, sess);
+  writeLocal(STORAGE_KEYS.sessionShadow, sess);
+  writeLocal(STORAGE_KEYS.sessionDate, sessionDate);
+  writeLocal(STORAGE_KEYS.sessionDateShadow, sessionDate);
+  void idbSet(STORAGE_KEYS.session, sess);
+  void idbSet(STORAGE_KEYS.sessionDate, sessionDate);
+}
+
+function clearSessionStorage() {
+  sess = [];
+  sessionDate = null;
+  writeLocal(STORAGE_KEYS.session, []);
+  writeLocal(STORAGE_KEYS.sessionShadow, []);
+  writeLocal(STORAGE_KEYS.sessionDate, null);
+  writeLocal(STORAGE_KEYS.sessionDateShadow, null);
+  void idbSet(STORAGE_KEYS.session, []);
+  void idbSet(STORAGE_KEYS.sessionDate, null);
+}
+
+function updateBackupStatus(extra = '') {
+  const status = document.getElementById('backup-status');
+  if (!status) return;
+  const meta = readLocal(STORAGE_KEYS.backupMeta, null);
+  let line = 'Local autosave active.';
+  if (meta?.exportedAt) line = `Last export: ${shortDateTime(meta.exportedAt)}`;
+  if (extra) line = `${line} ${extra}`;
+  status.textContent = line;
+}
+
+async function requestPersistentStorage() {
+  if (!navigator.storage?.persist) return;
+  try {
+    const granted = await navigator.storage.persist();
+    if (granted) updateBackupStatus('Persistent storage requested.');
+  } catch {}
+}
+
+function goTo(name) {
+  ['log','history','insights'].forEach(n => {
+    document.getElementById('scr-'+n).classList.toggle('on', n===name);
+    document.getElementById('nav-'+n).classList.toggle('on', n===name);
+  });
+  if (name==='history') renderHistory();
+  if (name==='insights') renderInsights();
+}
+
+function addEx(name) {
+  const inp = document.getElementById('ex-input');
+  name = (name || inp.value).trim();
+  if (!name) return;
+  if (sess.find(e => e.name.toLowerCase()===name.toLowerCase())) { toast('Already added!'); inp.value=''; return; }
+  const lw = lastWeight(name);
+  sess.push({name, sets:[], pendingWeight:lw, pendingReps:5, form:'good'});
+  syncTodayWorkout();
+  persistSession();
+  inp.value=''; renderEx();
+  setTimeout(() => {
+    const cards = document.querySelectorAll('.ex-block');
+    if (cards.length) cards[cards.length-1].scrollIntoView({behavior:'smooth',block:'nearest'});
+  }, 60);
+}
+
+function lastWeight(name) {
+  for (let i=workouts.length-1;i>=0;i--) {
+    const e = workouts[i].exercises.find(x=>x.name===name);
+    if (e&&e.sets&&e.sets.length) return Math.max(...e.sets.map(s=>s.weight||0));
+  }
+  return 0;
+}
+
+function prevInfo(name) {
+  const bests = [];
+  workouts.forEach(w => {
+    const e = w.exercises.find(x=>x.name===name);
+    if (e&&e.sets&&e.sets.length) bests.push(Math.max(...e.sets.map(s=>s.weight||0)));
+  });
+  if (!bests.length) return null;
+  const stalled = bests.length>=3 && bests[bests.length-1]===bests[bests.length-2] && bests[bests.length-2]===bests[bests.length-3];
+  return {best:Math.max(...bests), stalled};
+}
+
+function delEx(idx) {
+  sess.splice(idx,1);
+  syncTodayWorkout();
+  persistSession();
+  renderEx();
+}
+
+function delSet(ei, si) {
+  sess[ei].sets.splice(si,1);
+  syncTodayWorkout();
+  persistSession();
+  redrawBlock(ei);
+}
+
+function setForm(ei, val) {
+  sess[ei].form = val;
+  syncTodayWorkout();
+  persistSession();
+  ['good','mid','bad'].forEach(f => {
+    const btn = document.getElementById(`fb-${ei}-${f}`);
+    if (btn) btn.className = `fb ${f}${val===f?' sel-'+f:''}`;
+  });
+}
+
+function logSet(ei) {
+  const e = sess[ei];
+  const r = parseInt(document.getElementById('r'+ei).value)||0;
+  const w = parseFloat(document.getElementById('w'+ei).value)||0;
+  if (!r) { toast('Enter reps!'); return; }
+  e.sets.push({reps:r, weight:w, form:e.form||'good'});
+  e.pendingReps=r; e.pendingWeight=w;
+  syncTodayWorkout();
+  persistSession();
+  redrawBlock(ei);
+  toast('Saved');
+}
+
+function cachePending(ei) {
+  const e = sess[ei];
+  const ri=document.getElementById('r'+ei), wi=document.getElementById('w'+ei);
+  if(ri) e.pendingReps=parseInt(ri.value)||5;
+  if(wi) e.pendingWeight=parseFloat(wi.value)||0;
+  persistSession();
+}
+
+function renderEx() {
+  document.getElementById('ex-container').innerHTML = sess.map((e,i)=>block(e,i)).join('');
+}
+
+function redrawBlock(ei) {
+  const el = document.getElementById('ex-block-'+ei);
+  if (el) el.outerHTML = block(sess[ei], ei);
+}
+
+function block(e, ei) {
+  const prev = prevInfo(e.name);
+  let prevHTML = '';
+  if (prev) prevHTML = `<div class="ex-prev">Best: <strong>${weightText(prev.best)}</strong>${prev.stalled?'<span class="stall">STALLED</span>':''}</div>`;
+
+  const setsHTML = e.sets.map((s,si) => `
+      <div class="set-item">
+      <div class="set-n">${si+1}</div>
+      <div class="set-info">${weightText(s.weight)} <span>× ${s.reps} reps</span></div>
+      <span class="form-badge ${cleanForm(s.form)}">${FORM_LABELS[cleanForm(s.form)]}</span>
+      <button class="del-set" onclick="delSet(${ei},${si})">✕</button>
+    </div>`).join('');
+
+  const cf = cleanForm(e.form);
+  return `<div class="ex-block" id="ex-block-${ei}">
+    <div class="ex-top">
+      <div class="ex-title">${escapeHTML(e.name)}</div>
+      <button class="del-ex" onclick="delEx(${ei})">✕</button>
+    </div>
+    ${prevHTML}
+    ${e.sets.length?`<div class="set-list">${setsHTML}</div>`:''}
+    <div class="add-row">
+      <div class="add-inputs">
+        <div class="inp-wrap">
+          <label>Weight (lbs)</label>
+          <input id="w${ei}" type="number" inputmode="decimal" value="${e.pendingWeight||''}" placeholder="0" min="0" step="2.5" oninput="cachePending(${ei})" onchange="cachePending(${ei})">
+        </div>
+        <div class="inp-wrap">
+          <label>Reps</label>
+          <input id="r${ei}" type="number" inputmode="numeric" value="${e.pendingReps||5}" min="1" max="99" oninput="cachePending(${ei})" onchange="cachePending(${ei})">
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;color:var(--m);font-weight:500;margin-bottom:6px">Form</div>
+        <div class="form-btns">
+          <button id="fb-${ei}-good" class="fb good${cf==='good'?' sel-good':''}" onclick="setForm(${ei},'good')">✓ Good</button>
+          <button id="fb-${ei}-mid"  class="fb mid${cf==='mid'?' sel-mid':''}"   onclick="setForm(${ei},'mid')">~ Medium</button>
+          <button id="fb-${ei}-bad"  class="fb bad${cf==='bad'?' sel-bad':''}"   onclick="setForm(${ei},'bad')">✕ Bad</button>
+        </div>
+      </div>
+      <button class="log-btn" onclick="logSet(${ei})">LOG SET</button>
+    </div>
+  </div>`;
+}
+
+function hasLoggedSets(workout) {
+  return !!workout?.exercises?.some(ex => ex.sets && ex.sets.length);
+}
+
+function syncTodayWorkout() {
+  const key = todayKey();
+  const existingIndex = workouts.findIndex(w => dayKeyFromDate(w.date) === key);
+  const nextWorkout = {
+    date: new Date().toISOString(),
+    exercises: sess
+      .filter(e => e.sets && e.sets.length)
+      .map(e => ({
+        name: e.name,
+        sets: e.sets.map(cleanSet),
+      }))
+  };
+  sessionDate = key;
+
+  if (existingIndex >= 0) workouts[existingIndex] = nextWorkout;
+  else workouts.push(nextWorkout);
+
+  if (!hasLoggedSets(nextWorkout)) {
+    workouts = workouts.filter(w => dayKeyFromDate(w.date) !== key);
+  } else {
+    historyOpenDays[key] = true;
+  }
+
+  persistWorkouts();
+  if (document.getElementById('scr-history').classList.contains('on')) renderHistory();
+  if (document.getElementById('scr-insights').classList.contains('on')) renderInsights();
+}
+
+function dayKeyFromDate(value) {
+  const d = new Date(value);
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
+function groupWorkoutsByDay(list = workouts) {
+  const grouped = new Map();
+  list.forEach((workout, index) => {
+    const key = dayKeyFromDate(workout.date);
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push({ workout, index });
+  });
+  return [...grouped.entries()].reverse();
+}
+
+function toggleHistoryDay(key, open) {
+  historyOpenDays[key] = open;
+}
+
+function syncSessionFromToday() {
+  const key = todayKey();
+  const todayWorkout = workouts.find(w => dayKeyFromDate(w.date) === key);
+  sess = todayWorkout ? todayWorkout.exercises.map(ex => ({
+    name: ex.name,
+    sets: ex.sets.map(set => ({ ...set })),
+    pendingWeight: ex.sets.length ? ex.sets[ex.sets.length-1].weight || 0 : lastWeight(ex.name),
+    pendingReps: ex.sets.length ? ex.sets[ex.sets.length-1].reps || 5 : 5,
+    form: ex.sets.length ? cleanForm(ex.sets[ex.sets.length-1].form) : 'good'
+  })) : [];
+  sessionDate = sess.length ? key : null;
+  persistSession();
+  renderEx();
+}
+
+function renderHistory() {
+  const c = document.getElementById('history-container');
+  const visibleWorkouts = workouts.filter(hasLoggedSets);
+  if (!visibleWorkouts.length) { c.innerHTML=`<div class="empty"><div class="empty-big">ZERO</div><p>No workouts yet.</p></div>`; return; }
+  c.innerHTML = groupWorkoutsByDay(visibleWorkouts).map(([dayKey, entries]) => {
+    const dateLabel = new Date(entries[0].workout.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    const sessionCount = entries.length;
+    const exerciseCount = entries.reduce((sum, entry) => sum + entry.workout.exercises.length, 0);
+    const setCount = entries.reduce((sum, entry) => sum + entry.workout.exercises.reduce((inner, ex) => inner + ex.sets.length, 0), 0);
+    const openAttr = historyOpenDays[dayKey] ? ' open' : '';
+    const sessionsHTML = entries.slice().reverse().map(({ workout, index }, daySessionIndex) => {
+      const time = new Date(workout.date).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+      const exHTML = workout.exercises.map((ex, exerciseIndex) => `
+        <div class="h-ex">
+          <div class="h-name"><span class="h-name-text">${escapeHTML(ex.name)}</span><button class="h-del" onclick="event.stopPropagation();delExercise(${index},${exerciseIndex})">delete</button></div>
+          ${ex.sets.map((s,si)=>`
+            <div class="h-set-row">
+              <div class="h-set-n">${si+1}</div>
+              <div class="h-set-info">${weightText(s.weight)} <span>× ${s.reps} reps</span></div>
+              <span class="form-badge ${cleanForm(s.form)}">${FORM_LABELS[cleanForm(s.form)]}</span>
+            </div>`).join('')}
+        </div>`).join('');
+      return `<div class="h-session">
+        <div class="h-session-label">Session ${sessionCount-daySessionIndex} · ${time}</div>
+        ${exHTML}
+      </div>`;
+    }).join('');
+    return `<details class="h-day"${openAttr} ontoggle="toggleHistoryDay('${dayKey}', this.open)">
+      <summary class="h-toggle">
+        <div class="h-date">${dateLabel}<span class="h-meta">${sessionCount} ${sessionCount===1?'session':'sessions'} · ${exerciseCount} exercises · ${setCount} sets</span></div>
+        <div class="h-actions">
+          <button class="h-del" onclick="event.preventDefault();event.stopPropagation();clearDay('${dayKey}')">clear day</button>
+          <div class="h-chevron">›</div>
+        </div>
+      </summary>
+      <div class="h-body">${sessionsHTML}</div>
+    </details>`;
+  }).join('');
+}
+
+function delExercise(workoutIndex, exerciseIndex) {
+  const workout = workouts[workoutIndex];
+  if (!workout?.exercises?.[exerciseIndex]) return;
+  const exerciseName = workout.exercises[exerciseIndex].name;
+
+  confirmAction('Delete exercise?', `Delete ${exerciseName} from this workout?`, 'Delete', () => {
+    workout.exercises.splice(exerciseIndex, 1);
+    if (!hasLoggedSets(workout)) {
+      workouts.splice(workoutIndex, 1);
+    }
+
+    persistWorkouts();
+    syncSessionFromToday();
+    renderHistory();
+    renderInsights();
+    toast('Exercise deleted');
+  });
+}
+
+function clearDay(dayKey) {
+  confirmAction('Clear day?', 'Delete every workout saved on this day?', 'Clear', () => {
+    workouts = workouts.filter(w => dayKeyFromDate(w.date) !== dayKey);
+    delete historyOpenDays[dayKey];
+    persistWorkouts();
+    renderHistory();
+    renderInsights();
+    syncSessionFromToday();
+    toast('Day cleared');
+  });
+}
+
+function clearWorkoutHistory() {
+  if (!workouts.length) {
+    toast('No history to clear');
+    return;
+  }
+  confirmAction('Clear history?', 'Delete all saved workout history? Your current in-progress workout will stay.', 'Clear', () => {
+    workouts = [];
+    historyOpenDays = {};
+    persistWorkouts();
+    renderHistory();
+    renderInsights();
+    toast('History cleared');
+  });
+}
+
+function renderInsights() {
+  const c = document.getElementById('insights-container');
+  const visibleWorkouts = workouts.filter(hasLoggedSets);
+  if (visibleWorkouts.length<2) { c.innerHTML=`<div class="empty"><div class="empty-big">NEED MORE</div><p>Log at least 2 sessions before lag alerts can show up.</p></div>`; return; }
+
+  const exMap = {};
+  visibleWorkouts.forEach(w => w.exercises.forEach(ex => {
+    if (!exMap[ex.name]) exMap[ex.name]=[];
+    const topWeight = Math.max(...ex.sets.map(s=>s.weight||0));
+    const topWeightSets = ex.sets.filter(s => (s.weight||0) === topWeight);
+    const topReps = Math.max(...topWeightSets.map(s => s.reps||0));
+    const formScores = ex.sets.map(s => FORM_SCORES[s.form||'good'] ?? FORM_SCORES.good);
+    const badSets = ex.sets.filter(s => (s.form||'good') === 'bad').length;
+    const avgForm = formScores.reduce((sum, score) => sum + score, 0) / formScores.length;
+    exMap[ex.name].push({
+      topWeight,
+      topReps,
+      avgForm,
+      badRate: badSets / ex.sets.length,
+    });
+  }));
+
+  const lagCards = [];
+
+  Object.entries(exMap).forEach(([name,history]) => {
+    if (history.length<2) return;
+    const latest = history[history.length-1];
+    const prev = history[history.length-2];
+    const weightValues = history.map(h => h.topWeight);
+    const repValues = history.map(h => h.topReps);
+    const formValues = history.map(h => h.avgForm);
+    const issues = [];
+
+    let weightStall = 0;
+    for (let i = weightValues.length - 1; i > 0; i--) {
+      if (weightValues[i] <= weightValues[i-1]) weightStall++;
+      else break;
+    }
+
+    let repStall = 0;
+    for (let i = repValues.length - 1; i > 0; i--) {
+      if (repValues[i] <= repValues[i-1]) repStall++;
+      else break;
+    }
+
+    let formSlide = 0;
+    for (let i = formValues.length - 1; i > 0; i--) {
+      if (formValues[i] <= formValues[i-1] + 0.01) formSlide++;
+      else break;
+    }
+
+    if (latest.topWeight < prev.topWeight) {
+      issues.push(`<strong>Weight dropped</strong> to ${weightText(latest.topWeight)} from ${weightText(prev.topWeight)}.`);
+    } else if (weightStall >= 2) {
+      issues.push(`<strong>Weight stalled</strong> for ${weightStall} straight sessions at ${weightText(latest.topWeight)}.`);
+    }
+
+    if (latest.topWeight === prev.topWeight) {
+      if (latest.topReps < prev.topReps) {
+        issues.push(`<strong>Rep performance slipped</strong> at ${weightText(latest.topWeight)}: ${latest.topReps} reps vs ${prev.topReps} last time.`);
+      } else if (repStall >= 2) {
+        issues.push(`<strong>Rep progression stalled</strong> for ${repStall} straight sessions. Best set is still ${latest.topReps} reps at ${weightText(latest.topWeight)}.`);
+      }
+    }
+
+    if (latest.avgForm < prev.avgForm - 0.2) {
+      issues.push(`<strong>Form slipped</strong> since last session.`);
+    } else if (formSlide >= 2 && latest.badRate >= 0.34) {
+      issues.push(`<strong>Form is not improving</strong> and ${Math.round(latest.badRate*100)}% of recent sets were marked Bad.`);
+    } else if (latest.badRate > prev.badRate && latest.badRate >= 0.34) {
+      issues.push(`<strong>More sets are breaking down</strong>: ${Math.round(latest.badRate*100)}% Bad this session.`);
+    }
+
+    if (issues.length) {
+      lagCards.push({
+        cl: 'w',
+        i: '🔴',
+        title: name,
+        body: issues.join('<br><br>'),
+      });
+    }
+  });
+
+  if (!lagCards.length) {
+    c.innerHTML=`<div class="empty"><div class="empty-big">CLEAR</div><p>No lagging lifts right now. Insights will stay quiet until something stalls or slips.</p></div>`;
+    return;
+  }
+
+  c.innerHTML = lagCards.map(x=>`<div class="ic ${x.cl}">
+    <div class="ic-ico">${x.i}</div>
+    <div class="ic-title ${x.cl}">${escapeHTML(x.title)}</div>
+    <div class="ic-body">${x.body}</div>
+  </div>`).join('');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2100);
+}
+
+function confirmAction(title, copy, actionLabel, callback) {
+  confirmCallback = callback;
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-copy').textContent = copy;
+  document.getElementById('confirm-action').textContent = actionLabel;
+  document.getElementById('confirm-modal').hidden = false;
+}
+
+function closeConfirm() {
+  confirmCallback = null;
+  document.getElementById('confirm-modal').hidden = true;
+}
+
+function runConfirm() {
+  const callback = confirmCallback;
+  closeConfirm();
+  if (callback) callback();
+}
+
+async function exportData() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    workouts,
+    inProgressSession: sess,
+    sessionDate,
+  };
+  const stamp = new Date().toISOString().slice(0, 10);
+  const filename = `lift-backup-${stamp}.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const file = new File([blob], filename, { type: 'application/json' });
+
+  if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+    try {
+      await navigator.share({ files: [file], title: 'LIFT Backup' });
+    } catch (error) {
+      if (error?.name === 'AbortError') {
+        toast('Export canceled');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+  } else {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  writeLocal(STORAGE_KEYS.backupMeta, { exportedAt: payload.exportedAt });
+  updateBackupStatus();
+  toast('Backup exported');
+}
+
+function restoreData() {
+  document.getElementById('import-file').click();
+}
+
+async function importData(file) {
+  if (!file) return;
+  const text = await file.text();
+  const parsed = JSON.parse(text);
+  workouts = cleanWorkouts(parsed.workouts);
+  const importedSession = cleanSession(parsed.inProgressSession);
+  const importedSessionDate = parsed.sessionDate || null;
+  const today = todayKey();
+
+  if (importedSession.length && (!importedSessionDate || importedSessionDate === today)) {
+    sess = importedSession;
+    sessionDate = today;
+    syncTodayWorkout();
+  } else {
+    const todayWorkout = workouts.find(w => dayKeyFromDate(w.date) === today);
+    sess = todayWorkout ? todayWorkout.exercises.map(ex => ({
+      name: ex.name,
+      sets: ex.sets.map(set => ({ ...set })),
+      pendingWeight: ex.sets.length ? ex.sets[ex.sets.length-1].weight || 0 : lastWeight(ex.name),
+      pendingReps: ex.sets.length ? ex.sets[ex.sets.length-1].reps || 5 : 5,
+      form: ex.sets.length ? cleanForm(ex.sets[ex.sets.length-1].form) : 'good'
+    })) : [];
+    sessionDate = sess.length ? today : null;
+  }
+
+  persistWorkouts();
+  persistSession();
+  renderEx();
+  renderHistory();
+  renderInsights();
+  toast('Backup imported');
+}
+
+async function init() {
+  await loadState();
+  if (sess.length && sessionDate === todayKey()) syncTodayWorkout();
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  document.getElementById('ex-input').addEventListener('keydown',e=>{ if(e.key==='Enter') addEx(); });
+  document.getElementById('export-btn').addEventListener('click', exportData);
+  document.getElementById('restore-btn').addEventListener('click', restoreData);
+  document.getElementById('clear-history-btn').addEventListener('click', clearWorkoutHistory);
+  document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+  document.getElementById('confirm-action').addEventListener('click', runConfirm);
+  document.getElementById('confirm-modal').addEventListener('click', e => {
+    if (e.target.id === 'confirm-modal') closeConfirm();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !document.getElementById('confirm-modal').hidden) closeConfirm();
+  });
+  document.getElementById('import-file').addEventListener('change', async e => {
+    try {
+      await importData(e.target.files[0]);
+    } catch {
+      toast('Import failed');
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
+  }
+
+  updateBackupStatus(sess.length ? 'Recovered in-progress workout.' : '');
+  await requestPersistentStorage();
+  renderEx();
+}
+
+window.addEventListener('beforeunload', () => {
+  persistWorkouts();
+  persistSession();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    persistWorkouts();
+    persistSession();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
